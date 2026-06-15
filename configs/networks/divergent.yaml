@@ -1,0 +1,75 @@
+name: divergent_demo
+
+stock_points:
+  - id: 0
+    name: supplier
+    h: 0.0
+    b: 0.0
+    initial_inventory: 100_000
+    capacity: 100_000
+
+  - id: 1
+    name: warehouse
+    h: 1.0
+    b: 0.0
+    initial_inventory: 124
+    capacity: 1000
+    base_forecast: 109
+    MOQ: 50
+    rounding_value: 10
+
+  - id: 2
+    name: retailer_1
+    h: 1.0
+    b: 19.0
+    initial_inventory: 30
+    capacity: 1000
+    external_demand: True
+    external_value: 10
+    poisson_demand: true
+    base_forecast: 42
+    MOQ: 20
+    rounding_value: 10
+
+  - id: 3
+    name: retailer_2
+    h: 1.0
+    b: 19.0
+    initial_inventory: 30
+    capacity: 1000
+    external_demand: True
+    external_value: 10
+    poisson_demand: true
+    base_forecast: 42
+    MOQ: 20
+    rounding_value: 10
+
+  - id: 4
+    name: retailer_3
+    h: 1.0
+    b: 19.0
+    initial_inventory: 35
+    capacity: 1000
+    external_demand: True
+    external_value: 10
+    poisson_demand: true
+    base_forecast: 42
+    MOQ: 20
+    rounding_value: 10
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 1
+    - from_id: 1
+      to_id: 2
+      lead_time: 1
+    - from_id: 1
+      to_id: 3
+      lead_time: 1
+    - from_id: 1
+      to_id: 4
+      lead_time: 1
+
+

@@ -1,0 +1,41 @@
+defaults:
+  - networks: lead_time/divergent_moq_L28
+  - PPO_parameters: hyperparameters_nutriflow
+
+experiment_name: "long_lead_time"
+
+benchmark: "base_forecast" # Options: "none", "newsvendor", "da", "base_forecast"
+
+hydra:
+  run:
+    dir: runs/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+
+env:
+  action_type: "discrete" # "continuous" (Box [-1,1]) or "discrete" (MultiDiscrete bins)
+  episode_length: 365 # Steps per training episode; should be >> total lead time to avoid cold-start distortion
+  warmup_steps: 14 # Steps at episode start with reward forced to 0; covers the 14-day lead time
+  demand_scale_min: 1.0 # Lower bound for per-episode demand scaling (1.0 = no scaling)
+  demand_scale_max: 1.0 # Upper bound; e.g. set to 0.8/1.2 for data augmentation
+  demand_noise_dispersion: 0.0 # 0 = Poisson; r>0 = NegBin with Var = mean + mean^2/r (smaller r = more overdispersion)
+  warmstart_pipeline: false # Pre-fill in-transit pipeline with steady-state flow; set false to train on cold-start
+
+# Evaluation horizon used both by EvalCallback during training and by the final benchmark loop.
+# Geevers-style protocol: 75 total steps, discard first 25 as warm-start, score on remaining 50.
+eval:
+  episode_length: 365
+  warmup_steps: 14
+  n_eval_episodes: 50 # Episodes per EvalCallback evaluation during training
+
+training:
+  total_timesteps: 5120000
+
+save_heatmap: true # Set false to skip action heatmap generation (saves time on long runs)
+
+warm_start:
+  enabled: true
+  # Set true to behaviour-clone the policy from `heuristic` before PPO training
+  heuristic: "base_forecast" # base_forecast | newsvendor | da
+  num_steps: 50000 # Number of (obs, heuristic_action) pairs to collect
+  batch_size: 64
+  n_epochs: 10
+  lr: 3.0e-4

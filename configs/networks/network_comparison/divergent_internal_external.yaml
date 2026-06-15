@@ -1,0 +1,63 @@
+name: divergent_demo
+
+stock_points:
+  - id: 0
+    name: external_supplier
+    h: 0.0
+    b: 0.0
+    initial_inventory: 100_000
+    capacity: 100_000
+
+  - id: 1
+    name: warehouse
+    h: 0.7
+    b: 3.2
+    initial_inventory: 90
+    capacity: 400
+    external_demand: True
+    external_value: 15
+    poisson_demand: true
+
+
+  - id: 2
+    name: retailer_city
+    h: 1.2
+    b: 8.0
+    initial_inventory: 25
+    external_demand: True
+    external_value: 5
+    poisson_demand: true
+
+  - id: 3
+    name: retailer_suburb
+    h: 1.0
+    b: 7.5
+    initial_inventory: 18
+    external_demand: True
+    external_value: 5
+    poisson_demand: true
+
+  - id: 4
+    name: retailer_rural
+    h: 1.0
+    b: 8
+    initial_inventory: 20
+    external_demand: True
+    external_value: 5
+    poisson_demand: true
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 2
+    - from_id: 1
+      to_id: 2
+      lead_time: 2
+    - from_id: 1
+      to_id: 3
+      lead_time: 2
+    - from_id: 1
+      to_id: 4
+      lead_time: 2
+

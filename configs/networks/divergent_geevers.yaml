@@ -1,0 +1,90 @@
+name: divergent_geevers
+
+stock_points:
+  - id: 0
+    name: supplier
+    h: 0.0
+    b: 0.0
+    initial_inventory: 100_000
+    capacity: 100_000
+
+  - id: 1
+    name: warehouse
+    h: 1.0
+    b: 0.0
+    initial_inventory: 124
+    capacity: 1000
+    base_forecast: 124
+    MOQ: 1
+    rounding_value: 1
+    max_order_quantity: 300
+    inventroy_cap: 1000.0
+    in_transit_cap: 300.0
+
+
+  - id: 2
+    name: retailer_1
+    h: 1.0
+    b: 19.0
+    initial_inventory: 30
+    capacity: 1000
+    external_demand: True
+    external_low: 5
+    external_high: 15
+    poisson_demand: true
+    base_forecast: 30
+    MOQ: 1
+    rounding_value: 1
+    max_order_quantity: 75
+    inventroy_cap: 1000.0
+    in_transit_cap: 75.0
+
+  - id: 3
+    name: retailer_2
+    h: 1.0
+    b: 19.0
+    initial_inventory: 30
+    capacity: 1000
+    external_demand: True
+    external_low: 5
+    external_high: 15
+    poisson_demand: true
+    base_forecast: 30
+    MOQ: 1
+    rounding_value: 1
+    max_order_quantity: 75
+    inventroy_cap: 1000.0
+    in_transit_cap: 75.0
+
+
+  - id: 4
+    name: retailer_3
+    h: 1.0
+    b: 19.0
+    initial_inventory: 30
+    capacity: 1000
+    external_demand: True
+    external_low: 5
+    external_high: 15
+    poisson_demand: true
+    base_forecast: 30
+    MOQ: 1
+    rounding_value: 1
+    max_order_quantity: 75
+    inventroy_cap: 1000.0
+    in_transit_cap: 75.0
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 1
+    - from_id: 1
+      to_id: 2
+      lead_time: 1
+    - from_id: 1
+      to_id: 3
+      lead_time: 1
+    - from_id: 1
+      to_id: 4
+      lead_time: 1

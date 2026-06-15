@@ -1,0 +1,45 @@
+defaults:
+  - networks: NutriFlow/A_observed
+  - PPO_parameters: hyperparameters_nutriflow
+  - _self_
+
+experiment_name: "nutriflow2_observed"
+
+benchmark: "base_forecast" # Options: "none", "newsvendor", "da", "base_forecast"
+
+hydra:
+  run:
+    dir: runs/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+
+env:
+  action_type: "discrete" # "continuous" (Box [-1,1]) or "discrete" (MultiDiscrete bins)
+  # Observed-data mode draws a random contiguous window of this length from the CSV each
+  # episode (block bootstrap), so it must be < the series length (~366 days). 180 keeps it
+  # >> the 49+47 chain lead time while leaving ~186 distinct start windows for variety.
+  episode_length: 180
+  warmup_steps: 50 # Steps at episode start with reward forced to 0; covers the 47-day WH1->WH2 lead time
+  demand_scale_min: 0.8 # Lower bound for per-episode demand scaling (applied to the CSV window in observed mode)
+  demand_scale_max: 1.4 # Upper bound; >= ~1.3 brackets the observed +30% 2024->2025 level shift
+  demand_noise_dispersion: 0.0 # 0 = Poisson; r>0 = NegBin with Var = mean + mean^2/r (smaller r = more overdispersion)
+  warmstart_pipeline: true # Pre-fill in-transit pipeline with steady-state flow; set false to train on cold-start
+
+# Evaluation horizon used both by EvalCallback during training and by the final benchmark loop.
+# Must also be < the series length in observed mode (selection is still on the training distribution).
+eval:
+  episode_length: 180
+  warmup_steps: 50
+  n_eval_episodes: 50 # Episodes per EvalCallback evaluation during training
+
+training:
+  total_timesteps: 5120000
+
+save_heatmap: false # Set false to skip action heatmap generation (saves time on long runs)
+
+warm_start:
+  enabled: true
+  # Set true to behaviour-clone the policy from `heuristic` before PPO training
+  heuristic: "base_forecast" # base_forecast | newsvendor | da
+  num_steps: 50000 # Number of (obs, heuristic_action) pairs to collect
+  batch_size: 64
+  n_epochs: 10
+  lr: 3.0e-4

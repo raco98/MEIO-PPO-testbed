@@ -1,0 +1,58 @@
+{
+    "benchmark_type": "base_forecast",
+    "episodes": 100,
+    "ppo_mean_reward": -285324.15625,
+    "ppo_std_reward": 65748.484375,
+    "ppo_mean_fill_rate": 0.954789478543549,
+    "ppo_std_fill_rate": 0.04303269556767641,
+    "heuristic_mean_reward": -327401.6,
+    "heuristic_std_reward": 63851.275997586774,
+    "heuristic_mean_fill_rate": 0.9553643031976304,
+    "heuristic_std_fill_rate": 0.044000242554784574,
+    "ppo_per_stockpoint": {
+        "1": {
+            "avg_inventory": 217.84331111111112,
+            "avg_order_size": 120.1152536453331,
+            "order_frequency": 0.25451111111111113,
+            "fill_rate": 0.9526276677414401
+        },
+        "2": {
+            "avg_inventory": 307.1038888888889,
+            "avg_order_size": 120.0,
+            "order_frequency": 0.10164444444444444,
+            "fill_rate": 0.9551121297919195
+        }
+    },
+    "ppo_total_avg_stock": 524.9472,
+    "ppo_cost": {
+        "total_avg_cost": 285324.14,
+        "avg_cost_per_step": 634.0536444444444,
+        "avg_holding_cost_per_step": 524.9472,
+        "avg_backorder_cost_per_step": 109.10644444444445,
+        "holding_cost_share": 0.8279223762840396,
+        "backorder_cost_share": 0.1720776237159604
+    },
+    "heuristic_per_stockpoint": {
+        "1": {
+            "avg_inventory": 431.80137777777776,
+            "avg_order_size": 128.13102480112306,
+            "order_frequency": 0.23744444444444446,
+            "fill_rate": 0.9616287425149701
+        },
+        "2": {
+            "avg_inventory": 181.6357111111111,
+            "avg_order_size": 120.0,
+            "order_frequency": 0.1029111111111111,
+            "fill_rate": 0.9442973349512381
+        }
+    },
+    "heuristic_total_avg_stock": 613.4370888888889,
+    "heuristic_cost": {
+        "total_avg_cost": 327401.6,
+        "avg_cost_per_step": 727.5591111111111,
+        "avg_holding_cost_per_step": 613.4370888888889,
+        "avg_backorder_cost_per_step": 114.12202222222223,
+        "holding_cost_share": 0.8431439858571247,
+        "backorder_cost_share": 0.15685601414287528
+    }
+}

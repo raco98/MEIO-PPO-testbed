@@ -1,0 +1,46 @@
+name: divergent_demo
+
+stock_points:
+  - id: 0
+    name: supplier
+    h: 0.0
+    b: 0.0
+    initial_inventory: 100_000
+    capacity: 100_000
+
+  - id: 1
+    name: warehouse_1
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 103
+    capacity: 1000
+    external_demand: True
+    external_low: 5
+    external_high: 15
+    poisson_demand: true
+
+  - id: 2
+    name: warehouse_2
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 60
+    capacity: 1000
+    external_demand: True
+    external_low: 5
+    external_high: 15
+    poisson_demand: true
+
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 1
+    - from_id: 1
+      to_id: 2
+      lead_time: 1
+
+
+

@@ -1,0 +1,24 @@
+# Environments
+venv/
+.venv/
+
+# Python clutter
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# OS clutter
+.DS_Store
+
+# Agent / internal docs (not for public repo)
+MLFLOW.md
+AGENTS.md
+CLAUDE.md
+
+# Data and logs
+/data/
+#/runs/
+/wandb/
+/mlruns/
+/notebooks/

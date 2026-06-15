@@ -1,0 +1,29 @@
+{
+  "year": 2025,
+  "run_dir": "/Users/kenneth/Projects/MEIO_RL/runs/marel_observed/3939565_augmented_4",
+  "model": "best",
+  "replay": "deterministic_one_time",
+  "episode_length": 365,
+  "warmup_steps": 50,
+  "observed_config": "configs/networks/Marel/3939565_observed.yaml",
+  "demand_sources": {
+    "1": "data/2025/3939565_11.csv",
+    "2": "data/2025/3939565_91.csv"
+  },
+  "baseline": "Baseline",
+  "ppo": {
+    "reward": -1490724.0,
+    "total_cost": 1490724.0,
+    "holding": 566906.0,
+    "backorder": 923818.0,
+    "fill_rate": 0.6533372251410781
+  },
+  "baseline_metrics": {
+    "reward": -404849.0,
+    "total_cost": 404849.0,
+    "holding": 103395.0,
+    "backorder": 301454.0,
+    "fill_rate": 0.7775831873905429
+  },
+  "ppo_cost_vs_baseline_pct": -268.21728595105833
+}

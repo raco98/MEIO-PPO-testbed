@@ -1,0 +1,78 @@
+networks:
+  name: divergent_demo
+  stock_points:
+  - id: 0
+    name: supplier
+    h: 0.0
+    b: 0.0
+    initial_inventory: 100000
+    capacity: 100000
+  - id: 1
+    name: warehouse_1
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 103
+    capacity: 1000
+    external_demand: true
+    external_low: 5
+    external_high: 15
+    poisson_demand: true
+  - id: 2
+    name: warehouse_2
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 60
+    capacity: 1000
+    external_demand: true
+    external_low: 5
+    external_high: 15
+    poisson_demand: true
+  links:
+    location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 1
+    - from_id: 1
+      to_id: 2
+      lead_time: 1
+PPO_parameters:
+  policy: MultiInputPolicy
+  learning_rate: 0.0001
+  n_steps: 256
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  stats_window_size: 25
+  network_size:
+  - 64
+  - 64
+  weight_init: glorot_uniform
+experiment_name: experiment_1
+benchmark: da
+env:
+  action_type: continuous
+  episode_length: 75
+  warmup_steps: 0
+  demand_scale_min: 1.0
+  demand_scale_max: 1.0
+  demand_noise_dispersion: 0.0
+  warmstart_pipeline: false
+eval:
+  episode_length: 75
+  warmup_steps: 25
+  n_eval_episodes: 100
+training:
+  total_timesteps: 2560000
+warm_start:
+  enabled: false
+  heuristic: da
+  num_steps: 10000
+  batch_size: 64
+  n_epochs: 10
+  lr: 0.0003

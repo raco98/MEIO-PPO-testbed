@@ -1,0 +1,47 @@
+name: two_warehouse_three_retailer_demo
+
+stock_points:
+  - id: 0
+    name: ES
+    h: 0.0
+    b: 0.01
+    initial_inventory: 1000000
+    capacity: 1000000
+
+  - id: 1
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 500
+    capacity: 3000
+    demand_data: True
+    demand_data_path: data/2024/A_1.csv
+    base_forecast: 1980
+    MOQ: 120
+    rounding_value: 120
+    max_order_quantity: 4477
+
+  - id: 2
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 200
+    capacity: 3000
+    demand_data: True
+    demand_data_path: data/2024/A_2.csv
+    base_forecast: 785
+    MOQ: 120
+    rounding_value: 120
+    max_order_quantity: 1744
+
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 49
+    - from_id: 1
+      to_id: 2
+      lead_time: 47

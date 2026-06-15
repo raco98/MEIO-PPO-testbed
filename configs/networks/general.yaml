@@ -1,0 +1,115 @@
+name: divergent_demo
+
+stock_points:
+  - id: 0
+    name: ES
+    h: 0.0
+    b: 0.0
+    initial_inventory: 1_000_000
+    capacity: 1_000_000
+
+  - id: 1
+    name: WH
+    h: 0.7
+    b: 3.2
+    initial_inventory: 90
+    capacity: 400
+  
+  - id: 2
+    name: WH
+    h: 0.7
+    b: 3.2
+    initial_inventory: 90
+    capacity: 400
+  
+  - id: 3
+    name: WH
+    h: 0.7
+    b: 3.2
+    initial_inventory: 90
+    capacity: 400
+  
+  - id: 4
+    name: R
+    h: 0.7
+    b: 3.2
+    initial_inventory: 90
+    capacity: 400
+    external_demand: True
+
+  - id: 5
+    name: R
+    h: 1.2
+    b: 8.0
+    initial_inventory: 25
+    external_demand: True
+
+  - id: 6
+    name: R
+    h: 1.0
+    b: 7.5
+    initial_inventory: 18
+    external_demand: True
+
+  - id: 7
+    name: R
+    h: 1.0
+    b: 8
+    initial_inventory: 20
+    external_demand: True
+
+links:
+  location_to_location:
+  # From external supplier to warehouses
+    - from_id: 0
+      to_id: 1
+      lead_time: 7
+    - from_id: 0
+      to_id: 2
+      lead_time: 4
+    - from_id: 0
+      to_id: 3
+      lead_time: 5
+  # From warehouses to retailers
+  #Warehouse A
+    - from_id: 1
+      to_id: 4
+      lead_time: 6
+    - from_id: 1
+      to_id: 5
+      lead_time: 6
+    - from_id: 1
+      to_id: 6
+      lead_time: 6
+    - from_id: 1
+      to_id: 7
+      lead_time: 6
+  #Warehouse B
+    - from_id: 2
+      to_id: 4
+      lead_time: 8
+    - from_id: 2
+      to_id: 5
+      lead_time: 9
+    - from_id: 2
+      to_id: 6
+      lead_time: 10
+    - from_id: 2
+      to_id: 7
+      lead_time: 11
+  #Warehouse C
+    - from_id: 3
+      to_id: 4
+      lead_time: 6
+    - from_id: 3
+      to_id: 5
+      lead_time: 6
+    - from_id: 3
+      to_id: 6
+      lead_time: 6
+    - from_id: 3
+      to_id: 7
+      lead_time: 6
+
+
+

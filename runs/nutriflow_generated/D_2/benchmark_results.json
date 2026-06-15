@@ -1,0 +1,70 @@
+{
+    "benchmark_type": "base_forecast",
+    "episodes": 100,
+    "ppo_mean_reward": -17673.599609375,
+    "ppo_std_reward": 6046.33447265625,
+    "ppo_mean_fill_rate": 0.8837430301554433,
+    "ppo_std_fill_rate": 0.07400917398949666,
+    "heuristic_mean_reward": -30367.72,
+    "heuristic_std_reward": 1777.9216522670506,
+    "heuristic_mean_fill_rate": 0.9670049994237213,
+    "heuristic_std_fill_rate": 0.03173048656927118,
+    "ppo_per_stockpoint": {
+        "1": {
+            "avg_inventory": 16.870866666666668,
+            "avg_order_size": 2.4557834566240753,
+            "order_frequency": 0.26435555555555557,
+            "fill_rate": 0.8370244179443498
+        },
+        "2": {
+            "avg_inventory": 3.7540666666666667,
+            "avg_order_size": 1.3893630991464216,
+            "order_frequency": 0.0676888888888889,
+            "fill_rate": 0.8972500532935408
+        },
+        "3": {
+            "avg_inventory": 4.998866666666666,
+            "avg_order_size": 1.1878503813987684,
+            "order_frequency": 0.2418,
+            "fill_rate": 0.9047103410936654
+        }
+    },
+    "ppo_total_avg_stock": 25.6238,
+    "ppo_cost": {
+        "total_avg_cost": 17673.6,
+        "avg_cost_per_step": 39.27466666666667,
+        "avg_holding_cost_per_step": 25.6238,
+        "avg_backorder_cost_per_step": 13.650866666666667,
+        "holding_cost_share": 0.6524256518196633,
+        "backorder_cost_share": 0.3475743481803368
+    },
+    "heuristic_per_stockpoint": {
+        "1": {
+            "avg_inventory": 54.7206,
+            "avg_order_size": 2.11685182706465,
+            "order_frequency": 0.3320444444444444,
+            "fill_rate": 0.9620244179443498
+        },
+        "2": {
+            "avg_inventory": 3.832133333333333,
+            "avg_order_size": 1.141012909632572,
+            "order_frequency": 0.08951111111111111,
+            "fill_rate": 0.9767640162012364
+        },
+        "3": {
+            "avg_inventory": 6.1456888888888885,
+            "avg_order_size": 1.391304347826087,
+            "order_frequency": 0.2064888888888889,
+            "fill_rate": 0.9614045943228401
+        }
+    },
+    "heuristic_total_avg_stock": 64.69842222222222,
+    "heuristic_cost": {
+        "total_avg_cost": 30367.72,
+        "avg_cost_per_step": 67.48382222222222,
+        "avg_holding_cost_per_step": 64.69842222222222,
+        "avg_backorder_cost_per_step": 2.7854,
+        "holding_cost_share": 0.9587249223846901,
+        "backorder_cost_share": 0.04127507761530994
+    }
+}

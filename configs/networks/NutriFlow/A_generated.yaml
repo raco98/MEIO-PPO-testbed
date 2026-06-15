@@ -1,0 +1,53 @@
+name: two_warehouse_three_retailer_demo
+
+stock_points:
+  - id: 0
+    name: ES
+    h: 0.0
+    b: 0.01
+    initial_inventory: 1000000
+    capacity: 1000000
+
+  - id: 1
+    name: WH
+    h: 1.0
+    b_external: 19.0
+    b_internal: 0.0
+    initial_inventory: 500
+    capacity: 3000
+    external_demand: True
+    base_forecast: 1980
+    MOQ: 120
+    rounding_value: 120
+    # Seasonal ZINB fit (K_mu=1) from runs/demand_fits/zinb_params.json, key A_1
+    zinb:
+      r: 1.600499515745967
+      beta: [3.356248529597077, 0.060435364759964104, -0.09373392623655258]
+      gamma: [-0.5269000981389392]
+
+  - id: 2
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 200
+    capacity: 3000
+    external_demand: True
+    base_forecast: 785
+    MOQ: 120
+    rounding_value: 120
+    # Seasonal ZINB fit (K_mu=1) from runs/demand_fits/zinb_params.json, key A_2
+    zinb:
+      r: 2.069662994109335
+      beta: [2.975710055442689, 0.034991247107203416, -0.028028594909466995]
+      gamma: [-0.5347422572086485]
+
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 49
+    - from_id: 1
+      to_id: 2
+      lead_time: 47

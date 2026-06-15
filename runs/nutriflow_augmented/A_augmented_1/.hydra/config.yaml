@@ -1,0 +1,85 @@
+networks:
+  name: two_warehouse_three_retailer_demo
+  stock_points:
+  - id: 0
+    name: ES
+    h: 0.0
+    b: 0.01
+    initial_inventory: 1000000
+    capacity: 1000000
+  - id: 1
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 500
+    capacity: 3000
+    demand_data: true
+    demand_data_path: data/2024/3939565_11.csv
+    base_forecast: 1980
+    MOQ: 120
+    rounding_value: 120
+    max_order_quantity: 3000
+  - id: 2
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 200
+    capacity: 3000
+    demand_data: true
+    demand_data_path: data/2024/3939565_91.csv
+    base_forecast: 785
+    MOQ: 120
+    rounding_value: 120
+    max_order_quantity: 1800
+  links:
+    location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 49
+    - from_id: 1
+      to_id: 2
+      lead_time: 47
+PPO_parameters:
+  policy: MultiInputPolicy
+  learning_rate: 0.0001
+  n_steps: 4096
+  batch_size: 256
+  n_epochs: 4
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.1
+  ent_coef: 0.0
+  vf_coef: 0.5
+  target_kl: 0.01
+  max_grad_norm: 0.3
+  stats_window_size: 25
+  network_size:
+  - 128
+  - 128
+  weight_init: default
+experiment_name: marel_observed
+benchmark: base_forecast
+env:
+  action_type: discrete
+  episode_length: 180
+  warmup_steps: 50
+  demand_scale_min: 0.8
+  demand_scale_max: 1.2
+  demand_noise_dispersion: 0.0
+  warmstart_pipeline: true
+eval:
+  episode_length: 180
+  warmup_steps: 50
+  n_eval_episodes: 50
+training:
+  total_timesteps: 5120000
+save_heatmap: false
+warm_start:
+  enabled: true
+  heuristic: base_forecast
+  num_steps: 50000
+  batch_size: 64
+  n_epochs: 10
+  lr: 0.0003

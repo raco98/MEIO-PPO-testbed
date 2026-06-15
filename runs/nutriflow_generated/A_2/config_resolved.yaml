@@ -1,0 +1,95 @@
+PPO_parameters:
+  batch_size: 256
+  clip_range: 0.1
+  ent_coef: 0.0
+  gae_lambda: 0.95
+  gamma: 0.995
+  learning_rate: 0.0001
+  max_grad_norm: 0.3
+  n_epochs: 4
+  n_steps: 4096
+  network_size:
+  - 128
+  - 128
+  policy: MultiInputPolicy
+  stats_window_size: 25
+  target_kl: 0.01
+  vf_coef: 0.5
+  weight_init: default
+benchmark: base_forecast
+env:
+  action_type: discrete
+  demand_noise_dispersion: 0.0
+  demand_scale_max: 1.0
+  demand_scale_min: 1.0
+  episode_length: 500
+  warmstart_pipeline: true
+  warmup_steps: 50
+eval:
+  episode_length: 500
+  n_eval_episodes: 50
+  warmup_steps: 50
+experiment_name: marel
+networks:
+  links:
+    location_to_location:
+    - from_id: 0
+      lead_time: 49
+      to_id: 1
+    - from_id: 1
+      lead_time: 47
+      to_id: 2
+  name: two_warehouse_three_retailer_demo
+  stock_points:
+  - b: 0.01
+    capacity: 1000000
+    h: 0.0
+    id: 0
+    initial_inventory: 1000000
+    name: ES
+  - MOQ: 120
+    b: 19.0
+    base_forecast: 1980
+    capacity: 3000
+    external_demand: true
+    h: 1.0
+    id: 1
+    initial_inventory: 500
+    name: WH
+    rounding_value: 120
+    zinb:
+      beta:
+      - 3.356248529597077
+      - 0.060435364759964104
+      - -0.09373392623655258
+      gamma:
+      - -0.5269000981389392
+      r: 1.600499515745967
+  - MOQ: 120
+    b: 19.0
+    base_forecast: 785
+    capacity: 3000
+    external_demand: true
+    h: 1.0
+    id: 2
+    initial_inventory: 200
+    name: WH
+    rounding_value: 120
+    zinb:
+      beta:
+      - 2.975710055442689
+      - 0.034991247107203416
+      - -0.028028594909466995
+      gamma:
+      - -0.5347422572086485
+      r: 2.069662994109335
+save_heatmap: false
+training:
+  total_timesteps: 5120000
+warm_start:
+  batch_size: 64
+  enabled: true
+  heuristic: base_forecast
+  lr: 0.0003
+  n_epochs: 10
+  num_steps: 50000

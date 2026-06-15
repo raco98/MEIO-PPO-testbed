@@ -1,0 +1,116 @@
+networks:
+  name: two_warehouse_three_retailer_demo
+  stock_points:
+  - id: 0
+    name: ES
+    h: 0.0
+    b: 0.01
+    initial_inventory: 1000000
+    capacity: 1000000
+  - id: 1
+    name: WH
+    h: 1.0
+    b: 19.0
+    initial_inventory: 40
+    capacity: 3000
+    external_demand: true
+    base_forecast: 68
+    MOQ: 1
+    rounding_value: 1
+    zinb:
+      r: 0.06057874351544847
+      beta:
+      - -2.2611286099254118
+      - -2.4091397101036933
+      - -0.2943647191230287
+      gamma:
+      - -11.997575001038028
+  - id: 2
+    name: WH
+    h: 1.0
+    b: 19.0
+    initial_inventory: 10
+    capacity: 3000
+    external_demand: true
+    base_forecast: 5
+    MOQ: 1
+    rounding_value: 1
+    zinb:
+      r: 1340.4714517908908
+      beta:
+      - -1.3761234341276665
+      - 0.06646787638960855
+      - 0.4516406958248683
+      gamma:
+      - 0.49374284535859625
+  - id: 3
+    name: WH
+    h: 1.0
+    b: 19.0
+    initial_inventory: 10
+    capacity: 3000
+    external_demand: true
+    base_forecast: 11
+    MOQ: 1
+    rounding_value: 1
+    zinb:
+      r: 1943.3926274928485
+      beta:
+      - -0.40373097363691673
+      - -0.05605661579342155
+      - -0.1662119759663938
+      gamma:
+      - 0.29295746862287086
+  links:
+    location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 17
+    - from_id: 1
+      to_id: 2
+      lead_time: 10
+    - from_id: 1
+      to_id: 3
+      lead_time: 15
+PPO_parameters:
+  policy: MultiInputPolicy
+  learning_rate: 0.0001
+  n_steps: 4096
+  batch_size: 256
+  n_epochs: 4
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.1
+  ent_coef: 0.0
+  vf_coef: 0.5
+  target_kl: 0.01
+  max_grad_norm: 0.3
+  stats_window_size: 25
+  network_size:
+  - 128
+  - 128
+  weight_init: default
+experiment_name: marel
+benchmark: base_forecast
+env:
+  action_type: discrete
+  episode_length: 500
+  warmup_steps: 50
+  demand_scale_min: 1.0
+  demand_scale_max: 1.0
+  demand_noise_dispersion: 0.0
+  warmstart_pipeline: true
+eval:
+  episode_length: 500
+  warmup_steps: 50
+  n_eval_episodes: 50
+training:
+  total_timesteps: 5120000
+save_heatmap: false
+warm_start:
+  enabled: true
+  heuristic: base_forecast
+  num_steps: 50000
+  batch_size: 64
+  n_epochs: 10
+  lr: 0.0003

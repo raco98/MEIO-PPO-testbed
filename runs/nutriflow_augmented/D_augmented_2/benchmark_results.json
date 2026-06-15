@@ -1,0 +1,107 @@
+{
+    "benchmark_type": "base_forecast",
+    "episodes": 100,
+    "ppo_mean_reward": -4247.7998046875,
+    "ppo_std_reward": 993.905029296875,
+    "ppo_mean_fill_rate": 0.9258352076254994,
+    "ppo_std_fill_rate": 0.07706421783383853,
+    "warm_start_bc": {
+        "warm_start_heuristic": "base_forecast",
+        "episodes": 100,
+        "mean_reward": -8206.98046875,
+        "std_reward": 859.537109375,
+        "mean_fill_rate": 0.9750794090772232,
+        "std_fill_rate": 0.05410574259701836,
+        "per_stockpoint": {
+            "1": {
+                "avg_inventory": 48.632230769230766,
+                "avg_order_size": 2.670941336971351,
+                "order_frequency": 0.28192307692307694,
+                "fill_rate": 1.0
+            },
+            "2": {
+                "avg_inventory": 4.928307692307692,
+                "avg_order_size": 1.6395939086294415,
+                "order_frequency": 0.04546153846153846,
+                "fill_rate": 0.9762845849802372
+            },
+            "3": {
+                "avg_inventory": 7.9185384615384615,
+                "avg_order_size": 1.9152617568766637,
+                "order_frequency": 0.1733846153846154,
+                "fill_rate": 0.9494650580468927
+            }
+        },
+        "total_avg_stock": 61.479076923076924,
+        "cost": {
+            "total_avg_cost": 8206.98,
+            "avg_cost_per_step": 63.13061538461538,
+            "avg_holding_cost_per_step": 61.479076923076924,
+            "avg_backorder_cost_per_step": 1.6515384615384616,
+            "holding_cost_share": 0.9738393416335851,
+            "backorder_cost_share": 0.02616065836641493
+        }
+    },
+    "heuristic_mean_reward": -8265.49,
+    "heuristic_std_reward": 614.7290865901824,
+    "heuristic_mean_fill_rate": 0.9472929277687365,
+    "heuristic_std_fill_rate": 0.04564911302526859,
+    "ppo_per_stockpoint": {
+        "1": {
+            "avg_inventory": 16.31,
+            "avg_order_size": 3.283248332679482,
+            "order_frequency": 0.19607692307692307,
+            "fill_rate": 0.9150963370738937
+        },
+        "2": {
+            "avg_inventory": 3.861,
+            "avg_order_size": 1.392338177014531,
+            "order_frequency": 0.05823076923076923,
+            "fill_rate": 0.9476284584980237
+        },
+        "3": {
+            "avg_inventory": 6.969538461538462,
+            "avg_order_size": 1.6813989239046887,
+            "order_frequency": 0.20015384615384615,
+            "fill_rate": 0.9189619849760984
+        }
+    },
+    "ppo_total_avg_stock": 27.140538461538462,
+    "ppo_cost": {
+        "total_avg_cost": 4247.8,
+        "avg_cost_per_step": 32.675384615384615,
+        "avg_holding_cost_per_step": 27.140538461538462,
+        "avg_backorder_cost_per_step": 5.5348461538461535,
+        "holding_cost_share": 0.8306111398841753,
+        "backorder_cost_share": 0.16938886011582466
+    },
+    "heuristic_per_stockpoint": {
+        "1": {
+            "avg_inventory": 50.62215384615384,
+            "avg_order_size": 2.7676518883415433,
+            "order_frequency": 0.28107692307692306,
+            "fill_rate": 1.0
+        },
+        "2": {
+            "avg_inventory": 4.097384615384615,
+            "avg_order_size": 1.6777408637873754,
+            "order_frequency": 0.04630769230769231,
+            "fill_rate": 0.9535573122529645
+        },
+        "3": {
+            "avg_inventory": 5.365153846153846,
+            "avg_order_size": 1.9556737588652482,
+            "order_frequency": 0.17353846153846153,
+            "fill_rate": 0.883906214432051
+        }
+    },
+    "heuristic_total_avg_stock": 60.08469230769231,
+    "heuristic_cost": {
+        "total_avg_cost": 8265.49,
+        "avg_cost_per_step": 63.58069230769231,
+        "avg_holding_cost_per_step": 60.08469230769231,
+        "avg_backorder_cost_per_step": 3.496,
+        "holding_cost_share": 0.9450147541162109,
+        "backorder_cost_share": 0.054985245883789106
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "benchmark_type": "da",
+    "episodes": 100,
+    "ppo_mean_reward": -1970.1400146484375,
+    "ppo_std_reward": 330.8733215332031,
+    "ppo_mean_fill_rate": 0.976170526217858,
+    "ppo_std_fill_rate": 0.0182690984691637,
+    "heuristic_mean_reward": -2443.85,
+    "heuristic_std_reward": 202.84552620159016,
+    "heuristic_mean_fill_rate": 0.9970572330628639,
+    "heuristic_std_fill_rate": 0.005732002949627869,
+    "ppo_per_stockpoint": {
+        "1": {
+            "avg_inventory": 16.7288,
+            "avg_order_size": 20.26084312930685,
+            "order_frequency": 0.9868,
+            "fill_rate": 0.9816327351734128
+        },
+        "2": {
+            "avg_inventory": 13.4172,
+            "avg_order_size": 11.668366164542295,
+            "order_frequency": 0.863,
+            "fill_rate": 0.9698498450782553
+        }
+    },
+    "ppo_total_avg_stock": 30.146,
+    "ppo_cost": {
+        "total_avg_cost": 1970.14,
+        "avg_cost_per_step": 39.4028,
+        "avg_holding_cost_per_step": 30.146,
+        "avg_backorder_cost_per_step": 9.2568,
+        "holding_cost_share": 0.7650725329164425,
+        "backorder_cost_share": 0.23492746708355752
+    },
+    "heuristic_per_stockpoint": {
+        "1": {
+            "avg_inventory": 26.9554,
+            "avg_order_size": 20.037,
+            "order_frequency": 1.0,
+            "fill_rate": 0.995372978192645
+        },
+        "2": {
+            "avg_inventory": 20.7626,
+            "avg_order_size": 10.094932906068497,
+            "order_frequency": 0.9986,
+            "fill_rate": 0.9985103678398347
+        }
+    },
+    "heuristic_total_avg_stock": 47.718,
+    "heuristic_cost": {
+        "total_avg_cost": 2443.85,
+        "avg_cost_per_step": 48.877,
+        "avg_holding_cost_per_step": 47.718,
+        "avg_backorder_cost_per_step": 1.159,
+        "holding_cost_share": 0.9762874153487325,
+        "backorder_cost_share": 0.02371258465126747
+    },
+    "da_base_stock_levels": {
+        "1": 87.0,
+        "2": 51.0
+    }
+}

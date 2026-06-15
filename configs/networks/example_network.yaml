@@ -1,0 +1,60 @@
+name: two_warehouse_three_retailer_demo
+
+stock_points:
+  - id: 0
+    name: Warehouse_A
+    supplier: Supplier_Main
+    h: 0.8
+    b: 3.0
+    lead_time: 2
+    initial_inventory: 120
+    capacity: 500
+
+  - id: 1
+    name: Warehouse_B
+    supplier: Supplier_Backup
+    h: 0.7
+    b: 3.2
+    lead_time: 1
+    initial_inventory: 90
+    capacity: 400
+
+  - id: 2
+    name: Retailer_City
+    h: 1.2
+    b: 8.0
+    initial_inventory: 25
+
+  - id: 3
+    name: Retailer_Suburb
+    h: 1.0
+    b: 7.5
+    initial_inventory: 18
+
+  - id: 4
+    name: Retailer_Rural
+    h: 0.9
+    b: 7.0
+    initial_inventory: 15
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 2
+      lead_time: 2
+    - from_id: 0
+      to_id: 3
+      lead_time: 2
+    - from_id: 0
+      to_id: 4
+      lead_time: 3
+
+    - from_id: 1
+      to_id: 2
+      lead_time: 2
+    - from_id: 1
+      to_id: 3
+      lead_time: 1
+    - from_id: 1
+      to_id: 4
+      lead_time: 2

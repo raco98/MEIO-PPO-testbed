@@ -1,0 +1,38 @@
+name: two_warehouse_three_retailer_demo
+
+stock_points:
+  - id: 0
+    name: ES
+    h: 0.0
+    b: 0.0
+    initial_inventory: 10000
+    capacity: 10000
+
+  - id: 1
+    name: WH
+    h: 1.0
+    b: 20.0
+    initial_inventory: 100
+    capacity: 400
+
+  - id: 2
+    name: WH
+    h: 1.1
+    b: 30.0
+    initial_inventory: 100
+    capacity: 400
+    external_demand: True
+    external_value: 15
+    poisson_demand: true
+
+
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 1
+    - from_id: 1
+      to_id: 2
+      lead_time: 1
+

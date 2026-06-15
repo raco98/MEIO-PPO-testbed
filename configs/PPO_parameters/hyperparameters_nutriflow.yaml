@@ -1,0 +1,15 @@
+policy: "MultiInputPolicy"
+learning_rate: 0.0001
+n_steps: 4096
+batch_size: 256
+n_epochs: 4
+gamma: 0.995
+gae_lambda: 0.95
+clip_range: 0.1
+ent_coef: 0.0
+vf_coef: 0.5
+target_kl: 0.01
+max_grad_norm: 0.3
+stats_window_size: 25
+network_size: [128, 128]
+weight_init: "default"   # "glorot_uniform" matches Geevers Table 4; "default" keeps SB3's orthogonal init

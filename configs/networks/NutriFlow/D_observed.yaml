@@ -1,0 +1,72 @@
+name: two_warehouse_three_retailer_demo
+
+# Observed-demand counterpart of D_generated.yaml: each node replays its real
+# 2024 daily series (block-bootstrapped windows) instead of sampling the seasonal ZINB.
+# max_order_quantity is pinned to the per-edge cap the ZINB config derives analytically
+# (3 * lead_time * downstream-demand-mean), since observed mode can't infer it at build time.
+
+stock_points:
+  - id: 0
+    name: ES
+    h: 0.0
+    b: 0.01
+    initial_inventory: 1000000
+    capacity: 1000000
+
+  - id: 1
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 55
+    capacity: 3000
+    external_demand: True
+    demand_data: True
+    demand_data_path: data/2024/D_3.csv
+    base_forecast: 65
+    MOQ: 1
+    rounding_value: 1
+    max_order_quantity: 37
+
+  - id: 2
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 3
+    capacity: 3000
+    external_demand: True
+    demand_data: True
+    demand_data_path: data/2024/D_1.csv
+    base_forecast: 5
+    MOQ: 1
+    rounding_value: 1
+    max_order_quantity: 4
+
+  - id: 3
+    name: WH
+    h: 1.0
+    b_internal: 0.0
+    b_external: 19.0
+    initial_inventory: 6
+    capacity: 3000
+    external_demand: True
+    demand_data: True
+    demand_data_path: data/2024/D_2.csv
+    base_forecast: 11
+    MOQ: 1
+    rounding_value: 1
+    max_order_quantity: 13
+
+
+links:
+  location_to_location:
+    - from_id: 0
+      to_id: 1
+      lead_time: 17
+    - from_id: 1
+      to_id: 2
+      lead_time: 10
+    - from_id: 1
+      to_id: 3
+      lead_time: 15
